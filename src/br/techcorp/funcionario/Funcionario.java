@@ -15,27 +15,39 @@ public class Funcionario {
         this.salarioBase = salarioBase;
         this.ativo = true;
     }
-    public double calcularSalarioLiquido(){
-        return (this.salarioBase + percentualBonus) * 0.85;
-    }
-    public boolean aplicarAumento (double percentual){
-        if (percentual > 0 && percentual <= 0.3){
 
-            return true;
+    public void definirBonus(double percentual) {
+        if (percentual < 0) {
+            System.out.println("Erro. O bônus não pode ser um valor negativo");
+        } else {
+            this.percentualBonus = percentual;
         }
-        return false;
     }
-    public void aplicarBonus(){
 
+    public void aplicarAumento(double percentual) {
+        if (percentual > 0 && percentual <= 30) {
+            this.salarioBase *= (1 + percentual / 100);
+        } else {
+            System.out.println("Aumento de salário não permitido.");
+        }
     }
-    public void desligar(){
+
+    public double calcularSalarioLiquido() {
+        return this.salarioBase * (1 + percentualBonus/100) * 0.85;
+    }
+
+    public void desligar() {
         this.ativo = false;
-        this.percentualBonus = 0;
+        definirBonus(0);
     }
-    public boolean isAtivo(){
+
+    public boolean isAtivo() {
         return ativo;
     }
-    public void exibirResumo(){
+
+    public void exibirResumo() {
+        System.out.println(matricula + "\t" + this.nome + "\t" +
+                this.cargo + "\t" + calcularSalarioLiquido());
     }
 
 
@@ -57,10 +69,6 @@ public class Funcionario {
 
     public void setNome(String nome) {
         this.nome = nome;
-    }
-
-    public void setPercentualBonus(double percentualBonus) {
-        this.percentualBonus = percentualBonus;
     }
 
 
